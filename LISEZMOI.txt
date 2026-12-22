@@ -1,0 +1,61 @@
+PROJET : Gestion des Etudiants - Oracle
+========================================
+
+1) DEMARRER ORACLE (si le PC a redemarre)
+-----------------------------------------
+Ouvrir PowerShell / CMD puis lancer :
+
+    docker start oracle11g
+
+Attendre quelques secondes que la base soit prete. Pour verifier :
+    docker logs --tail 20 oracle11g
+
+Le conteneur Oracle utilise est :
+- Nom conteneur : oracle11g
+- Image         : gvenzl/oracle-xe:11.2.0.2-slim (Oracle 11g XE)
+- Port          : 1521 (localhost:1521)
+- SID           : XE
+
+2) LANCER LE PROGRAMME JAVA
+---------------------------
+Double-cliquer sur :
+    C:\Users\MOMA\Desktop\GestionEtudiantsOracle\run.bat
+
+Le programme utilise le JDK 21 portable (C:\Users\MOMA\jdk21\jdk-21.0.13.1+2).
+Il ne modifie PAS le Java systeme (JDK 25) ni JAVA_HOME ni PATH.
+
+3) CONNEXION SQL DEVELOPER (a taper manuellement)
+--------------------------------------------------
+A) Connexion SYSTEM
+   - Name       : OracleXE
+   - Username   : system
+   - Password   : 123456
+   - Hostname   : localhost
+   - Port       : 1521
+   - Type       : SID
+   - SID        : XE
+   -> Cliquer "Test" puis "Connect" (Status: Success)
+
+B) Connexion utilisateur du projet
+   - Name       : EtudiantApp
+   - Username   : etudiant_app
+   - Password   : etudiant123
+   - Hostname   : localhost
+   - Port       : 1521
+   - Type       : SID
+   - SID        : XE
+   -> Cliquer "Test" puis "Connect" (Status: Success)
+
+4) REQUETE SQL POUR LE PROFESSEUR (dans SQL Developer)
+-------------------------------------------------------
+SELECT id, nom, prenom, email, telephone, filiere, note, resultat, date_inscription
+FROM etudiant
+ORDER BY id DESC;
+
+5) INFOS TECHNIQUES
+-------------------
+- JDBC URL (programme Java) : jdbc:oracle:thin:@localhost:1521:XE
+- Table                     : etudiant (id auto via sequence/trigger, nom, prenom, email, telephone, filiere, note, resultat, date_inscription)
+- Dossier projet            : C:\Users\MOMA\Desktop\GestionEtudiantsOracle
+- Java du programme         : Portable JDK 21 (C:\Users\MOMA\jdk21\jdk-21.0.13.1+2)
+- Java systeme (Spring Boot): JDK 25 (INTOUCHE)
